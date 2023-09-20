@@ -128,3 +128,37 @@
 | Rdn    | 合成音频数字发音方式(0：自动判断（默认值）1：完全数值 2：完全字符串 3：字符串优先)                   | `"rdn"`        | String (JSON String) |
 
 
+#### 修改百度相关配置
+```
+  POST /control/config/baidu
+```
+
+传入复杂object。字段解释如下(by chatgpt):
+# BaiDu (百度) API Documentation
+
+##### BaiDu Struct
+
+| Field       | Description                         | JSON Key      | JSON Type         |
+|-------------|-------------------------------------|---------------|-------------------|
+| BaiduFilter | 百度过滤服务配置  | `"baidu_filter"` | Object (JSON Object) |
+| BaiduErnie  | 百度文本生成服务(文心一言)   | `"baidu_ernie"`  | Object (JSON Object) |
+
+## baiduErnie Struct (百度 文心一言服务)
+
+| Field        | Description                              | JSON Key       | JSON Type         |
+|--------------|------------------------------------------|----------------|-------------------|
+| APPID        | 文心一言应用ID                           | `"app_id"`     | String (JSON String) |
+| APIKey       | 文心一言API Key                                  | `"api_key"`    | String (JSON String) |
+| SecretKey    | 文心一言Secret Key                               | `"secret_key"` | String (JSON String) |
+| Temperature  | 温度(说明:（1）较高的数值会使输出更加随机，而较低的数值会使其更加集中和确定（2）默认0.95，范围 (0, 1.0]，不能为0（3）建议top_p和temperature不要同时更改)                              | `"temperature"`| Number (JSON Number) |
+| TopP         | TopP (说明：（1）影响输出文本的多样性，取值越大，生成文本的多样性越强（2）默认0.8，取值范围 [0, 1.0]（3）建议top_p和temperature不要同时更改)                | `"top_p"`      | Number (JSON Number) |
+| PenaltyScore | Penalty Score(通过对已生成的token增加惩罚，减少重复生成的现象。说明：（1）值越大表示惩罚越大（2）默认1.0，取值范围：[1.0, 2.0])                            | `"penalty_score"` | Number (JSON Number) |
+| Prompt       | Prompt (前端通过指定方式拼接得到)    | `"prompt"`     | String (JSON String) |
+| MemoryAndClean | 记忆与清理，同azure      | `"memory_and_clean"` | Object (JSON Object) |
+
+## baiduFilter Struct (百度过滤服务结构体)
+
+| Field        | Description                              | JSON Key       | JSON Type         |
+|--------------|------------------------------------------|----------------|-------------------|
+| APIKey       | 百度文本审查服务API Key                                  | `"api_key"`    | String (JSON String) |
+| SecretKey    | 百度文本审查服务Secret Key                               | `"secret_key"` | String (JSON String) |
