@@ -134,16 +134,15 @@
 ```
 
 传入复杂object。字段解释如下(by chatgpt):
-# BaiDu (百度) API Documentation
 
-##### BaiDu Struct
+#####百度结构体 
 
 | Field       | Description                         | JSON Key      | JSON Type         |
 |-------------|-------------------------------------|---------------|-------------------|
 | BaiduFilter | 百度过滤服务配置  | `"baidu_filter"` | Object (JSON Object) |
 | BaiduErnie  | 百度文本生成服务(文心一言)   | `"baidu_ernie"`  | Object (JSON Object) |
 
-## baiduErnie Struct (百度 文心一言服务)
+###### 百度 文心一言服务结构
 
 | Field        | Description                              | JSON Key       | JSON Type         |
 |--------------|------------------------------------------|----------------|-------------------|
@@ -156,7 +155,7 @@
 | Prompt       | Prompt (前端通过指定方式拼接得到)    | `"prompt"`     | String (JSON String) |
 | MemoryAndClean | 记忆与清理，同azure      | `"memory_and_clean"` | Object (JSON Object) |
 
-## baiduFilter Struct (百度过滤服务结构体)
+###### 百度文本审查服务结构
 
 | Field        | Description                              | JSON Key       | JSON Type         |
 |--------------|------------------------------------------|----------------|-------------------|
